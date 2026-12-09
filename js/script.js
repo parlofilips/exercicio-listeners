@@ -98,20 +98,18 @@ const inputEmail = document.querySelector('#input-email');
 const mensagem = document.querySelector('#mensagem-formulario');
 formulario.addEventListener('submit', (event) => {
   event.preventDefault()
-
   const nome = inputNome.value.trim();
   const email = inputEmail.value.trim();
   if (nome === '' || email === '' || !email.includes('@')) {
     mensagem.textContent = "Preencha nome e um e-mail válido!!!"
     mensagem.classList.add('msg-erro');
     return;
-  }
-  
+  }else{
   mensagem.classList.add('msg-sucesso');
   const mensagemEnviada = `Inscrição confirmada para ${nome} no e-mail ${email}!`
   mensagem.textContent = mensagemEnviada
   console.log(mensagemEnviada);
-
+  };
   formulario.reset();
 })
 
