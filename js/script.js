@@ -59,11 +59,11 @@ let preview = document.querySelector('#preview-bio');
 let contadorCarac = document.querySelector('#contador-caracteres');
 let textoDigitado = ""
 const seguradorDeLugar = "Nada digitado ainda..."
-campo.addEventListener('input', (event) =>{
-  if (textoDigitado = event.target.value){
+campo.addEventListener('input', (event) => {
+  if (textoDigitado = event.target.value) {
     preview.textContent = textoDigitado
     contadorCarac.textContent = textoDigitado.length
-  } else{
+  } else {
     preview.textContent = seguradorDeLugar
     contadorCarac.textContent = 0
   }
@@ -92,8 +92,28 @@ campo.addEventListener('input', (event) =>{
 
 // Escreva o código do Bloco 3 abaixo (você vai evoluí-lo no Bloco 4):
 
+const formulario = document.querySelector('#form-inscricao');
+const inputNome = document.querySelector('#input-nome');
+const inputEmail = document.querySelector('#input-email');
+const mensagem = document.querySelector('#mensagem-formulario');
+formulario.addEventListener('submit', (event) => {
+  event.preventDefault()
 
+  const nome = inputNome.value.trim();
+  const email = inputEmail.value.trim();
+  if (nome === '' || email === '' || !email.includes('@')) {
+    mensagem.textContent = "Preencha nome e um e-mail válido!!!"
+    mensagem.classList.add('msg-erro');
+    return;
+  }
+  
+  mensagem.classList.add('msg-sucesso');
+  const mensagemEnviada = `Inscrição confirmada para ${nome} no e-mail ${email}!`
+  mensagem.textContent = mensagemEnviada
+  console.log(mensagemEnviada);
 
+  formulario.reset();
+})
 
 
 /* ==========================================================================
